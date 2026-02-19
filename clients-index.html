@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NurvaTech Client Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            background: #f1f5f9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-banner h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Projects */
+        .projects-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .new-project-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .new-project-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .project-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .project-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-desc {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        /* File Upload */
+        .upload-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        
+        /* Messages */
+        .messages-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .message-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .message:last-child {
+            border-bottom: none;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .message-text {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <a href="https://www.nurvatech.com" class="logo">
+                    <div class="avatar">NT</div>
+                    <span>NurvaTech Client Portal</span>
+                </a>
+                <div class="user-menu">
+                    <div class="avatar">JD</div>
+                    <span>John Doe (Acme Inc.)</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="dashboard">
+            <div class="welcome-banner">
+                <h1>Welcome to Your Client Portal</h1>
+                <p>Track projects, share files, and communicate with your NurvaTech team.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Files Shared</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Satisfaction Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24h</div>
+                    <div class="stat-label">Avg. Response Time</div>
+                </div>
+            </div>
+
+            <div class="projects-section">
+                <div class="section-title">
+                    <h2>Your Projects</h2>
+                    <button class="new-project-btn" onclick="newProject()">+ New Project</button>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-status status-active">In Progress</div>
+                        <div class="project-title">E-commerce Automation</div>
+                        <div class="project-desc">Order processing and inventory sync automation using OpenClaw agents.</div>
+                        <div class="project-meta">
+                            <span>Started: Feb 15</span>
+                            <span>80% Complete</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-status status-pending">Review</div>
+                        <div class="project-title">Customer Support AI</div>
+                        <div class="project-desc">24/7 AI support agent for common customer inquiries.</div>
+                        <div class="project-meta">
+                            <span>Started: Feb 10</span>
+                            <span>Feedback Stage</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-status status-completed">Delivered</div>
+                        <div class="project-title">Data Integration</div>
+                        <div class="project-desc">CRM to billing system synchronization project.</div>
+                        <div class="project-meta">
+                            <span>Completed: Feb 5</span>
+                            <span>Live in Production</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <h2 class="section-title">File Sharing</h2>
+                <p>Upload files for your NurvaTech team or download deliverables.</p>
+                <div class="upload-area" onclick="uploadFile()">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or click to browse (Max: 100MB per file)</p>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray);">
+                    <p>✅ Secure encryption • Version history • Access control</p>
+                </div>
+            </div>
+
+            <div class="messages-section">
+                <h2 class="section-title">Recent Messages</h2>
+                <div class="message-list">
+                    <div class="message">
+                        <div class="message-avatar"></div>
+                        <div class="message-content">
+                            <div class="message-sender">Kai (NurvaTech Team)</div>
+                            <div class="message-text">The automation script is ready for testing. Can you provide access to your staging environment?</div>
+                            <div class="message-time">10 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="message">
+                        <div class="message-avatar"></div>
+                        <div class="message-content">
+                            <div class="message-sender">You</div>
+                            <div class="message-text">Staging credentials sent. The data looks good on our end.</div>
+                            <div class="message-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="message">
+                        <div class="message-avatar"></div>
+                        <div class="message-content">
+                            <div class="message-sender">Systems Architect</div>
+                            <div class="message-text">Architecture review completed. Ready for implementation phase.</div>
+                            <div class="message-time">1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <input type="text" placeholder="Type your message..." style="width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+                    <button class="new-project-btn" style="margin-top: 0.5rem;">Send Message</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function newProject() {
+            alert('New project request sent to NurvaTech team. We\'ll contact you within 2 hours.');
+        }
+        
+        function uploadFile() {
+            alert('File upload dialog would open here. For now, email files to info@nurvatech.com');
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            const timeElement = document.querySelector('.message-time');
+            if (timeElement && timeElement.textContent === '10 minutes ago') {
+                timeElement.textContent = '11 minutes ago';
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
